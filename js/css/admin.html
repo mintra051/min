@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>จัดการคำขอ | NangRong Digital Studio</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site">
+    <h1>NangRong Digital Studio — Admin</h1>
+    <div>
+      <a href="./index.html">← หน้าฟอร์มลูกค้า</a>
+      <a href="#" id="logoutBtn" style="display:none;margin-left:14px">ออกจากระบบ</a>
+    </div>
+  </header>
+
+  <main class="wide">
+    <section id="loginCard" class="card">
+      <h2>เข้าสู่ระบบเจ้าหน้าที่</h2>
+      <form id="loginForm">
+        <label for="loginEmail">อีเมล</label>
+        <input id="loginEmail" type="email" required />
+        <label for="loginPass" style="margin-top:10px">รหัสผ่าน</label>
+        <input id="loginPass" type="password" required />
+        <div class="err" id="loginErr"></div>
+        <button type="submit" style="margin-top:12px">เข้าสู่ระบบ</button>
+      </form>
+    </section>
+
+    <section id="dash" style="display:none">
+      <div class="stats" id="stats"></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="ค้นหาชื่อลูกค้า / บริษัท / ประเภทงาน" />
+          <select id="filterStatus">
+            <option value="">ทุกสถานะ</option>
+            <option value="pending">รอตรวจสอบ</option>
+            <option value="reviewing">กำลังประเมินราคา</option>
+            <option value="quoted">เสนอราคาแล้ว</option>
+            <option value="completed">เสร็จสิ้น</option>
+          </select>
+          <select id="filterType"><option value="">ทุกประเภทงาน</option></select>
+          <button class="secondary" id="reloadBtn">รีเฟรช</button>
+        </div>
+        <div id="listStatus" class="muted"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่ส่ง</th><th>ลูกค้า</th><th>ติดต่อ</th><th>ประเภทงาน</th>
+                <th>งบ</th><th>ด่วน</th><th>สถานะ</th><th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detailDlg">
+    <h2 id="dTitle">รายละเอียด</h2>
+    <dl class="dl" id="dBody"></dl>
+    <label for="dStatus" style="margin-top:14px">สถานะ</label>
+    <select id="dStatus">
+      <option value="pending">รอตรวจสอบ</option>
+      <option value="reviewing">กำลังประเมินราคา</option>
+      <option value="quoted">เสนอราคาแล้ว</option>
+      <option value="completed">เสร็จสิ้น</option>
+    </select>
+    <label for="dNote" style="margin-top:10px">โน้ตภายในทีม</label>
+    <textarea id="dNote" placeholder="บันทึกภายใน (ลูกค้าไม่เห็น)"></textarea>
+    <div id="dMsg" class="err"></div>
+    <div class="dialog-actions">
+      <button class="secondary" id="copyBtn" type="button">คัดลอกสรุป</button>
+      <button class="secondary" id="closeBtn" type="button">ปิด</button>
+      <button id="saveBtn" type="button">บันทึก</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>
